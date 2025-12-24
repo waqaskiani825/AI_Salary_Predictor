@@ -1,0 +1,87 @@
+# 🔥 DAY 14 – Model Improvement, Overfitting & Thinking 
+
+# ===============================
+# DAY 14: MODEL IMPROVEMENT
+# ===============================
+
+# Import libraries
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.metrics import mean_absolute_error
+
+# Load ML-ready dataset
+data = pd.read_csv("final_ml_data.csv")
+
+# -------------------------------
+# 1. DEFINE FEATURES & TARGET
+# -------------------------------
+
+X = data.drop("Salary", axis=1)
+y = data["Salary"]
+
+# -------------------------------
+# 2. SPLIT DATA
+# -------------------------------
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42
+)
+
+# -------------------------------
+# 3. LINEAR REGRESSION MODEL
+# -------------------------------
+
+lr_model = LinearRegression()
+lr_model.fit(X_train, y_train)
+
+lr_predictions = lr_model.predict(X_test)
+lr_error = mean_absolute_error(y_test, lr_predictions)
+
+# -------------------------------
+# 4. DECISION TREE MODEL
+# -------------------------------
+
+dt_model = DecisionTreeRegressor(random_state=42)
+dt_model.fit(X_train, y_train)
+
+dt_predictions = dt_model.predict(X_test)
+dt_error = mean_absolute_error(y_test, dt_predictions)
+
+# -------------------------------
+# 5. COMPARE MODELS
+# -------------------------------
+
+print("===== MODEL COMPARISON =====")
+print("Linear Regression Error:", lr_error)
+print("Decision Tree Error:    ", dt_error)
+
+# -------------------------------
+# 6. OVERFITTING CHECK
+# -------------------------------
+
+train_pred = dt_model.predict(X_train)
+train_error = mean_absolute_error(y_train, train_pred)
+
+print("\n===== OVERFITTING CHECK =====")
+print("Training Error:", train_error)
+print("Testing Error: ", dt_error)
+
+# -------------------------------
+# 7. IMPROVE DECISION TREE
+# -------------------------------
+
+# Limit tree depth to avoid overfitting
+dt_model_limited = DecisionTreeRegressor(
+    max_depth=3,
+    random_state=42
+)
+
+dt_model_limited.fit(X_train, y_train)
+
+limited_predictions = dt_model_limited.predict(X_test)
+limited_error = mean_absolute_error(y_test, limited_predictions)
+
+print("\n===== IMPROVED MODEL =====")
+print("Decision Tree (Limited Depth) Error:", limited_error)

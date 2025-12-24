@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Salary Predictor</title>
+</head>
+<body>
+
+    <h1>AI Salary Prediction App</h1>
+
+    <form method="POST">
+        <label>Enter Age:</label><br>
+        <input type="number" name="age" required><br><br>
+
+        <label>Select City:</label><br>
+        <select name="city">
+            <option>Berlin</option>
+            <option>London</option>
+            <option>New York</option>
+            <option>Paris</option>
+            <option>Unknown</option>
+        </select><br><br>
+
+        <button type="submit">Predict Salary</button>
+    </form>
+
+    {% if prediction %}
+        <h2>💰 Predicted Salary: {{ prediction }}</h2>
+    {% endif %}
+
+</body>
+</html>
