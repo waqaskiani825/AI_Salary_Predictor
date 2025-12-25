@@ -1,28 +1,48 @@
 # AI Salary Prediction Project
 
-## Description
-This project predicts salaries based on Age and City using Machine Learning. 
-It includes:
-- Model training, saving, and loading
-- AI API using Flask
-- AI Web App with HTML frontend
+# AI Salary Prediction Web App 🚀
 
-## Features
-- User-friendly web interface
-- Deployable Flask API
-- End-to-end AI project pipeline
+Welcome to my **AI Salary Prediction Project**, built as part of my AI Engineer learning journey from Day 1 → Day 17.  
 
-## Installation
-1. Clone repository
-2. Install packages: `pip install -r requirements.txt`
-3. Run web app: `py -3.12 day_17_app.py`
+This project demonstrates **practical AI, Machine Learning, and Web App development skills** using Python and Flask.
 
-## Usage
-- Enter Age and select City
-- Click Predict to see salary
+---
 
-## Skills
-- Python, Pandas, Scikit-learn
-- Flask API
-- Web Development (HTML)
-- ML Model Deployment
+## 🔹 Project Overview
+
+The AI Salary Prediction App predicts the **expected salary** based on user inputs:
+
+- **Age**  
+- **City**
+
+It uses a trained **Machine Learning model** (Scikit-Learn) and displays the result in a **Flask web app**.
+
+---
+
+## 🔹 Features
+
+- Web interface with **input form**  
+- Predict salary dynamically  
+- Clean and processed dataset  
+- Modular Python code for ML & EDA  
+- Demonstrates skills in **Python, Pandas, NumPy, Flask, Scikit-Learn**
+
+---
+
+## 🔹 Tech Stack
+
+- **Python 3.12**  
+- **Flask** (Web Framework)  
+- **Pandas, NumPy** (Data Handling)  
+- **Scikit-Learn** (Machine Learning)  
+- **HTML** (Templates)  
+
+---
+
+## 🔹 How to Run Locally
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/WaqasKiani825/AI_Salary_Predictor.git
+cd AI_Salary_Predictor
